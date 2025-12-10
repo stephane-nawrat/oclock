@@ -42,6 +42,9 @@ const App = {
     if (this.currentView === "clock") {
       Clock.stop();
     }
+    if (this.currentView === "stopwatch") {
+      Stopwatch.stop();
+    }
 
     this.currentView = viewName;
     this.updateNavButtons(viewName);
@@ -65,14 +68,15 @@ const App = {
     this.elements.viewContainer.innerHTML = "";
 
     if (viewName === "clock") {
-      // Afficher la grille et demarrer l'horloge
       this.elements.viewContainer.appendChild(Clock.render());
       Clock.start();
+    } else if (viewName === "stopwatch") {
+      this.elements.viewContainer.appendChild(Stopwatch.render());
+      Stopwatch.start();
     } else {
       // Placeholder pour les autres vues
       const titles = {
         alarm: "Alarme",
-        stopwatch: "Chronometre",
         timer: "Minuteur",
       };
       this.elements.viewContainer.innerHTML = `
