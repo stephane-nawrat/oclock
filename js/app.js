@@ -48,6 +48,9 @@ const App = {
     if (this.currentView === "timer") {
       Timer.stop();
     }
+    if (this.currentView === "alarm") {
+      Alarm.stop();
+    }
 
     this.currentView = viewName;
     this.updateNavButtons(viewName);
@@ -76,16 +79,9 @@ const App = {
     } else if (viewName === "timer") {
       this.elements.viewContainer.appendChild(Timer.render());
       Timer.start();
-    } else {
-      // Placeholder pour les autres vues
-      const titles = {
-        alarm: "Alarme",
-      };
-      this.elements.viewContainer.innerHTML = `
-                <div class="placeholder">
-                    <h1>${titles[viewName]}</h1>
-                </div>
-            `;
+    } else if (viewName === "alarm") {
+      this.elements.viewContainer.appendChild(Alarm.render());
+      Alarm.start();
     }
   },
 };

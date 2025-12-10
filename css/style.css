@@ -333,3 +333,121 @@ body {
 .timer-btn:hover {
   border-color: var(--color-text-on);
 }
+
+/* ============================================
+   11. ALARME
+   ============================================ */
+.alarm-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.alarm-add-btn {
+  background: none;
+  border: 1px solid var(--color-text-off);
+  color: var(--color-text-on);
+  font-size: 1rem;
+  padding: 15px 30px;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.alarm-add-btn:hover {
+  border-color: var(--color-text-on);
+}
+
+.alarm-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.alarm-time-input {
+  background: var(--color-bg);
+  border: 1px solid var(--color-text-off);
+  color: var(--color-text-on);
+  font-size: 1.5rem;
+  padding: 10px;
+  text-align: center;
+}
+
+.alarm-form-btn {
+  background: none;
+  border: 1px solid var(--color-text-off);
+  color: var(--color-text-on);
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+.alarm-form-btn:hover {
+  border-color: var(--color-text-on);
+}
+
+.alarm-list {
+  list-style: none;
+  width: 100%;
+}
+
+.alarm-empty {
+  text-align: center;
+  color: var(--color-text-off);
+  padding: 20px;
+}
+
+.alarm-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--color-text-off);
+}
+
+.alarm-item.inactive {
+  opacity: 0.5;
+}
+
+.alarm-item-time {
+  font-size: 1.5rem;
+  font-weight: 200;
+  font-variant-numeric: tabular-nums;
+}
+
+.alarm-item-remaining {
+  flex: 1;
+  font-size: 0.875rem;
+  color: var(--color-text-off);
+}
+
+.alarm-item-toggle,
+.alarm-item-remove {
+  background: none;
+  border: 1px solid var(--color-text-off);
+  color: var(--color-text-on);
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+
+.alarm-item-toggle:hover,
+.alarm-item-remove:hover {
+  border-color: var(--color-text-on);
+}
+
+/* Animation declenchement alarme */
+@keyframes alarm-ring {
+  0%,
+  100% {
+    background-color: var(--color-bg);
+  }
+  50% {
+    background-color: #330000;
+  }
+}
+
+body.alarm-ringing {
+  animation: alarm-ring 0.5s ease-in-out infinite;
+}
