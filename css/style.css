@@ -1,0 +1,90 @@
+/* ============================================
+   1. VARIABLES
+   ============================================ */
+:root {
+  /* Couleurs Dark Mode (defaut) */
+  --color-bg: #0a0a0a;
+  --color-text-off: #333333;
+  --color-text-on: #ffffff;
+  --color-accent: #c4a574;
+
+  /* Dimensions */
+  --grid-size: min(90vw, 400px);
+  --nav-height: 80px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+}
+
+/* ============================================
+   2. RESET
+   ============================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================
+   3. BASE
+   ============================================ */
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text-on);
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ============================================
+   4. LAYOUT
+   ============================================ */
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+#view-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ============================================
+   5. NAVIGATION
+   ============================================ */
+#nav-bar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: var(--nav-height);
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-text-off);
+  position: sticky;
+  bottom: 0;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: var(--color-text-off);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 16px;
+  transition: color var(--transition-fast);
+}
+
+.nav-btn.active,
+.nav-btn:hover {
+  color: var(--color-text-on);
+}
