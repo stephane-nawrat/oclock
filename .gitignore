@@ -1,0 +1,14 @@
+# Systeme macOS
+.DS_Store
+
+# Editeurs
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Dependances (si un jour tu utilises npm)
+node_modules/
+
+# Fichiers sensibles
+.env
