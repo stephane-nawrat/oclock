@@ -7,6 +7,7 @@
   --color-text-off: #333333;
   --color-text-on: #ffffff;
   --color-accent: #c4a574;
+  --color-hour-bg: #00b8b8;
 
   /* Dimensions */
   --grid-size: min(90vw, 400px);
@@ -113,4 +114,80 @@ body {
 
 .cell.on {
   color: var(--color-text-on);
+}
+
+/* ============================================
+   7. POINTS DES COINS (minutes 1-4)
+   ============================================ */
+.clock-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.corner-dots {
+  position: absolute;
+  width: calc(var(--grid-size) + 30px);
+  height: calc(var(--grid-size) * 10 / 11 + 30px);
+  pointer-events: none;
+}
+
+.dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-text-off);
+  transition: background-color var(--transition-fast);
+}
+
+.dot.on {
+  background-color: var(--color-text-on);
+}
+
+.dot:nth-child(1) {
+  top: 0;
+  left: 0;
+}
+.dot:nth-child(2) {
+  top: 0;
+  right: 0;
+}
+.dot:nth-child(3) {
+  bottom: 0;
+  right: 0;
+}
+.dot:nth-child(4) {
+  bottom: 0;
+  left: 0;
+}
+
+/* ============================================
+   8. MODE SECONDES
+   ============================================ */
+.seconds-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(4rem, 20vw, 8rem);
+  font-weight: 200;
+  color: var(--color-text-on);
+  letter-spacing: 0.1em;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.seconds-display.visible {
+  opacity: 1;
+}
+
+.grid.dimmed .cell {
+  color: var(--color-text-off);
+}
+
+.clock-container {
+  cursor: pointer;
 }

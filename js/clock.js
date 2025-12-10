@@ -6,6 +6,206 @@ const Clock = {
   interval: null,
   cells: null,
   dots: null,
+  grid: null,
+
+  // Mode actuel : 'words' ou 'seconds'
+  mode: "words",
+
+  // Patterns des chiffres 0-9 (positions relatives sur 10 lignes x 5 colonnes)
+  digitPatterns: {
+    0: [
+      [0, 1],
+      [0, 2],
+      [0, 3],
+      [1, 0],
+      [1, 4],
+      [2, 0],
+      [2, 4],
+      [3, 0],
+      [3, 4],
+      [4, 0],
+      [4, 4],
+      [5, 0],
+      [5, 4],
+      [6, 0],
+      [6, 4],
+      [7, 0],
+      [7, 4],
+      [8, 0],
+      [8, 4],
+      [9, 1],
+      [9, 2],
+      [9, 3],
+    ],
+    1: [
+      [0, 2],
+      [1, 2],
+      [2, 2],
+      [3, 2],
+      [4, 2],
+      [5, 2],
+      [6, 2],
+      [7, 2],
+      [8, 2],
+      [9, 2],
+    ],
+    2: [
+      [0, 1],
+      [0, 2],
+      [0, 3],
+      [1, 4],
+      [2, 4],
+      [3, 4],
+      [4, 1],
+      [4, 2],
+      [4, 3],
+      [5, 0],
+      [6, 0],
+      [7, 0],
+      [8, 0],
+      [9, 1],
+      [9, 2],
+      [9, 3],
+    ],
+    3: [
+      [0, 1],
+      [0, 2],
+      [0, 3],
+      [1, 4],
+      [2, 4],
+      [3, 4],
+      [4, 1],
+      [4, 2],
+      [4, 3],
+      [5, 4],
+      [6, 4],
+      [7, 4],
+      [8, 4],
+      [9, 1],
+      [9, 2],
+      [9, 3],
+    ],
+    4: [
+      [0, 0],
+      [0, 4],
+      [1, 0],
+      [1, 4],
+      [2, 0],
+      [2, 4],
+      [3, 0],
+      [3, 4],
+      [4, 1],
+      [4, 2],
+      [4, 3],
+      [4, 4],
+      [5, 4],
+      [6, 4],
+      [7, 4],
+      [8, 4],
+      [9, 4],
+    ],
+    5: [
+      [0, 1],
+      [0, 2],
+      [0, 3],
+      [1, 0],
+      [2, 0],
+      [3, 0],
+      [4, 1],
+      [4, 2],
+      [4, 3],
+      [5, 4],
+      [6, 4],
+      [7, 4],
+      [8, 4],
+      [9, 1],
+      [9, 2],
+      [9, 3],
+    ],
+    6: [
+      [0, 1],
+      [0, 2],
+      [0, 3],
+      [1, 0],
+      [2, 0],
+      [3, 0],
+      [4, 1],
+      [4, 2],
+      [4, 3],
+      [5, 0],
+      [5, 4],
+      [6, 0],
+      [6, 4],
+      [7, 0],
+      [7, 4],
+      [8, 0],
+      [8, 4],
+      [9, 1],
+      [9, 2],
+      [9, 3],
+    ],
+    7: [
+      [0, 1],
+      [0, 2],
+      [0, 3],
+      [1, 4],
+      [2, 4],
+      [3, 4],
+      [4, 4],
+      [5, 4],
+      [6, 4],
+      [7, 4],
+      [8, 4],
+      [9, 4],
+    ],
+    8: [
+      [0, 1],
+      [0, 2],
+      [0, 3],
+      [1, 0],
+      [1, 4],
+      [2, 0],
+      [2, 4],
+      [3, 0],
+      [3, 4],
+      [4, 1],
+      [4, 2],
+      [4, 3],
+      [5, 0],
+      [5, 4],
+      [6, 0],
+      [6, 4],
+      [7, 0],
+      [7, 4],
+      [8, 0],
+      [8, 4],
+      [9, 1],
+      [9, 2],
+      [9, 3],
+    ],
+    9: [
+      [0, 1],
+      [0, 2],
+      [0, 3],
+      [1, 0],
+      [1, 4],
+      [2, 0],
+      [2, 4],
+      [3, 0],
+      [3, 4],
+      [4, 1],
+      [4, 2],
+      [4, 3],
+      [4, 4],
+      [5, 4],
+      [6, 4],
+      [7, 4],
+      [8, 4],
+      [9, 1],
+      [9, 2],
+      [9, 3],
+    ],
+  },
 
   /**
    * Genere le HTML de la grille avec les points
@@ -14,6 +214,7 @@ const Clock = {
     const container = document.createElement("div");
     container.className = "clock-container";
 
+    // Points des coins
     const dotsContainer = document.createElement("div");
     dotsContainer.className = "corner-dots";
     for (let i = 0; i < 4; i++) {
@@ -23,6 +224,7 @@ const Clock = {
     }
     container.appendChild(dotsContainer);
 
+    // Grille de lettres
     const grid = document.createElement("div");
     grid.className = "grid";
 
@@ -38,6 +240,9 @@ const Clock = {
     });
     container.appendChild(grid);
 
+    // Toggle au clic
+    container.addEventListener("click", () => this.toggleMode());
+
     return container;
   },
 
@@ -47,6 +252,8 @@ const Clock = {
   start() {
     this.cells = document.querySelectorAll(".cell");
     this.dots = document.querySelectorAll(".dot");
+    this.grid = document.querySelector(".grid");
+    this.mode = "words";
     this.update();
     this.interval = setInterval(() => this.update(), 1000);
   },
@@ -62,24 +269,23 @@ const Clock = {
   },
 
   /**
+   * Bascule entre mode mots et mode secondes
+   */
+  toggleMode() {
+    this.mode = this.mode === "words" ? "seconds" : "words";
+    this.update();
+  },
+
+  /**
    * Met a jour l'affichage
    */
   update() {
     const now = new Date();
     const hours = now.getHours();
     const minutes = now.getMinutes();
+    const seconds = now.getSeconds();
 
-    const wordsToLight = this.getWordsForTime(hours, minutes);
-    const positionsToLight = this.getPositions(wordsToLight);
-
-    this.cells.forEach((cell) => cell.classList.remove("on"));
-    positionsToLight.forEach(([row, col]) => {
-      const cell = document.querySelector(
-        `.cell[data-row="${row}"][data-col="${col}"]`
-      );
-      if (cell) cell.classList.add("on");
-    });
-
+    // Mise a jour des points (toujours visibles)
     const roundedMinutes = Math.floor(minutes / 5) * 5;
     const usesMoins = roundedMinutes > 30;
     const extraMinutes = minutes % 5;
@@ -93,6 +299,49 @@ const Clock = {
     this.dots.forEach((dot, index) => {
       dot.classList.toggle("on", index < dotsCount);
     });
+
+    // Eteindre toutes les cellules
+    this.cells.forEach((cell) => cell.classList.remove("on"));
+
+    if (this.mode === "words") {
+      // Mode mots : illuminer les lettres
+      const wordsToLight = this.getWordsForTime(hours, minutes);
+      const positionsToLight = this.getPositions(wordsToLight);
+
+      positionsToLight.forEach(([row, col]) => {
+        const cell = document.querySelector(
+          `.cell[data-row="${row}"][data-col="${col}"]`
+        );
+        if (cell) cell.classList.add("on");
+      });
+    } else {
+      // Mode secondes : afficher les chiffres dans la grille
+      const tensDigit = Math.floor(seconds / 10);
+      const unitsDigit = seconds % 10;
+
+      // Chiffre des dizaines (colonnes 0-4)
+      this.lightDigit(tensDigit, 0);
+
+      // Chiffre des unites (colonnes 6-10)
+      this.lightDigit(unitsDigit, 6);
+    }
+  },
+
+  /**
+   * Illumine un chiffre a une position donnee
+   * @param {number} digit - Chiffre 0-9
+   * @param {number} colOffset - Decalage de colonne (0 pour gauche, 6 pour droite)
+   */
+  lightDigit(digit, colOffset) {
+    const pattern = this.digitPatterns[digit];
+
+    pattern.forEach(([row, col]) => {
+      const actualCol = col + colOffset;
+      const cell = document.querySelector(
+        `.cell[data-row="${row}"][data-col="${actualCol}"]`
+      );
+      if (cell) cell.classList.add("on");
+    });
   },
 
   /**
@@ -101,7 +350,6 @@ const Clock = {
   getWordsForTime(hours, minutes) {
     const words = ["IL", "EST"];
 
-    // IMPORTANT : floor et non round
     const roundedMinutes = Math.floor(minutes / 5) * 5;
     const usesMoins = roundedMinutes > 30;
 
