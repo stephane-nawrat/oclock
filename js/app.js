@@ -38,6 +38,11 @@ const App = {
     // Eviter de recharger la meme vue
     if (viewName === this.currentView) return;
 
+    // Arreter le module precedent si necessaire
+    if (this.currentView === "clock") {
+      Clock.stop();
+    }
+
     this.currentView = viewName;
     this.updateNavButtons(viewName);
     this.renderView(viewName);
@@ -56,19 +61,26 @@ const App = {
    * Affiche le contenu d'une vue
    */
   renderView(viewName) {
-    // Pour l'instant, placeholder simple
-    const titles = {
-      clock: "Horloge",
-      alarm: "Alarme",
-      stopwatch: "Chronometre",
-      timer: "Minuteur",
-    };
+    // Vider le conteneur
+    this.elements.viewContainer.innerHTML = "";
 
-    this.elements.viewContainer.innerHTML = `
-            <div class="placeholder">
-                <h1>${titles[viewName]}</h1>
-            </div>
-        `;
+    if (viewName === "clock") {
+      // Afficher la grille et demarrer l'horloge
+      this.elements.viewContainer.appendChild(Clock.render());
+      Clock.start();
+    } else {
+      // Placeholder pour les autres vues
+      const titles = {
+        alarm: "Alarme",
+        stopwatch: "Chronometre",
+        timer: "Minuteur",
+      };
+      this.elements.viewContainer.innerHTML = `
+                <div class="placeholder">
+                    <h1>${titles[viewName]}</h1>
+                </div>
+            `;
+    }
   },
 };
 

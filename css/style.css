@@ -88,3 +88,29 @@ body {
 .nav-btn:hover {
   color: var(--color-text-on);
 }
+
+/* ============================================
+   6. GRILLE WORD CLOCK
+   ============================================ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 2px;
+  width: var(--grid-size);
+  aspect-ratio: 11 / 10;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1rem, 5vw, 1.5rem);
+  font-weight: 500;
+  color: var(--color-text-off);
+  text-transform: uppercase;
+  transition: color var(--transition-fast);
+}
+
+.cell.on {
+  color: var(--color-text-on);
+}
