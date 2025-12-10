@@ -45,6 +45,9 @@ const App = {
     if (this.currentView === "stopwatch") {
       Stopwatch.stop();
     }
+    if (this.currentView === "timer") {
+      Timer.stop();
+    }
 
     this.currentView = viewName;
     this.updateNavButtons(viewName);
@@ -60,9 +63,6 @@ const App = {
     });
   },
 
-  /**
-   * Affiche le contenu d'une vue
-   */
   renderView(viewName) {
     // Vider le conteneur
     this.elements.viewContainer.innerHTML = "";
@@ -73,11 +73,13 @@ const App = {
     } else if (viewName === "stopwatch") {
       this.elements.viewContainer.appendChild(Stopwatch.render());
       Stopwatch.start();
+    } else if (viewName === "timer") {
+      this.elements.viewContainer.appendChild(Timer.render());
+      Timer.start();
     } else {
       // Placeholder pour les autres vues
       const titles = {
         alarm: "Alarme",
-        timer: "Minuteur",
       };
       this.elements.viewContainer.innerHTML = `
                 <div class="placeholder">
