@@ -7,7 +7,10 @@
   --color-text-off: #333333;
   --color-text-on: #ffffff;
   --color-accent: #c4a574;
-  --color-hour-bg: #00b8b8;
+
+  /* Couleurs Mode Lune */
+  --color-moon-gold: #d4af37;
+  --color-moon-shadow: #1a1a2e;
 
   /* Dimensions */
   --grid-size: min(90vw, 400px);
@@ -450,4 +453,82 @@ body {
 
 body.alarm-ringing {
   animation: alarm-ring 0.5s ease-in-out infinite;
+}
+
+/* ============================================
+   12. MODE LUNE
+   ============================================ */
+.moon-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.moon-frame {
+  position: relative;
+  width: var(--grid-size);
+  height: var(--grid-size);
+  background: #3a3a3a;
+  overflow: hidden;
+}
+
+.moon-disc {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 85%;
+  height: 85%;
+  border-radius: 50%;
+  background: #e0e0e0;
+}
+
+.moon-prisms {
+  position: absolute;
+  top: 12%;
+  left: 15%;
+  width: 70%;
+  height: 76%;
+  display: flex;
+  border: 2px solid #000;
+}
+
+.moon-prism {
+  flex: 1;
+  height: 100%;
+  border-right: 1px solid #000;
+  background-color: transparent;
+}
+
+.moon-prism:first-child {
+  border-left: none;
+}
+
+.moon-prism:last-child {
+  border-right: none;
+}
+
+.moon-prism.closed {
+  background-color: #3a3a3a;
+}
+
+.moon-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.moon-phase-text {
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.moon-details {
+  display: flex;
+  gap: 30px;
+  font-size: 0.875rem;
+  color: var(--color-text-off);
 }

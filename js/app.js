@@ -82,6 +82,9 @@ const App = {
     } else if (viewName === "alarm") {
       this.elements.viewContainer.appendChild(Alarm.render());
       Alarm.start();
+    } else if (viewName === "moon") {
+      this.elements.viewContainer.appendChild(Moon.render());
+      Moon.start();
     }
   },
 };
