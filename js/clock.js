@@ -285,17 +285,8 @@ const Clock = {
     const minutes = now.getMinutes();
     const seconds = now.getSeconds();
 
-    // Mise a jour des points (toujours visibles)
-    const roundedMinutes = Math.floor(minutes / 5) * 5;
-    const usesMoins = roundedMinutes > 30;
-    const extraMinutes = minutes % 5;
-
-    const dotsCount = usesMoins
-      ? extraMinutes === 0
-        ? 0
-        : 5 - extraMinutes
-      : extraMinutes;
-
+    // Mise a jour des points
+    const dotsCount = minutes % 5;
     this.dots.forEach((dot, index) => {
       dot.classList.toggle("on", index < dotsCount);
     });
@@ -319,18 +310,13 @@ const Clock = {
       const tensDigit = Math.floor(seconds / 10);
       const unitsDigit = seconds % 10;
 
-      // Chiffre des dizaines (colonnes 0-4)
       this.lightDigit(tensDigit, 0);
-
-      // Chiffre des unites (colonnes 6-10)
       this.lightDigit(unitsDigit, 6);
     }
   },
 
   /**
    * Illumine un chiffre a une position donnee
-   * @param {number} digit - Chiffre 0-9
-   * @param {number} colOffset - Decalage de colonne (0 pour gauche, 6 pour droite)
    */
   lightDigit(digit, colOffset) {
     const pattern = this.digitPatterns[digit];
@@ -353,16 +339,27 @@ const Clock = {
     const roundedMinutes = Math.floor(minutes / 5) * 5;
     const usesMoins = roundedMinutes > 30;
 
-    let displayHour = hours % 12;
-    if (usesMoins) {
-      displayHour = (displayHour + 1) % 12;
-    }
+    let displayHour;
 
-    if ((hours === 0 || hours === 24) && !usesMoins) {
-      displayHour = 0;
-    }
-    if (hours === 12 && !usesMoins) {
-      displayHour = 12;
+    if (usesMoins) {
+      // Heure suivante avec "MOINS"
+      const nextHour = hours + 1;
+      if (nextHour === 12) {
+        displayHour = 12; // MIDI
+      } else if (nextHour === 24 || nextHour === 0) {
+        displayHour = 0; // MINUIT
+      } else {
+        displayHour = nextHour % 12;
+      }
+    } else {
+      // Heure actuelle
+      if (hours === 0 || hours === 24) {
+        displayHour = 0; // MINUIT
+      } else if (hours === 12) {
+        displayHour = 12; // MIDI
+      } else {
+        displayHour = hours % 12;
+      }
     }
 
     words.push(LANG_FR.hourToWord[displayHour]);
@@ -375,9 +372,9 @@ const Clock = {
       // Heure pile
     } else if (usesMoins) {
       words.push("MOINS");
-      this.addMinuteWords(words, 60 - roundedMinutes);
+      this.addMinuteWords(words, 60 - roundedMinutes, true);
     } else {
-      this.addMinuteWords(words, roundedMinutes);
+      this.addMinuteWords(words, roundedMinutes, false);
     }
 
     return words;
@@ -386,7 +383,7 @@ const Clock = {
   /**
    * Ajoute les mots pour les minutes
    */
-  addMinuteWords(words, minutes) {
+  addMinuteWords(words, minutes, usesMoins) {
     switch (minutes) {
       case 5:
         words.push("CINQ_M");
@@ -395,7 +392,11 @@ const Clock = {
         words.push("DIX_M");
         break;
       case 15:
-        words.push("LE", "QUART");
+        if (usesMoins) {
+          words.push("LE", "QUART");
+        } else {
+          words.push("ET", "QUART");
+        }
         break;
       case 20:
         words.push("VINGT");
